@@ -245,8 +245,12 @@ class TypeRef {
       }
       final lib = ctx.libraryMap[spec.library] ??
           (throw CompileError('Bridge: cannot find library ${spec.library}'));
-      return ctx.visibleTypes[lib]![spec.name]!
-          .copyWith(specifiedTypeArgs: specifiedTypeArgs, boxed: true);
+      try {
+        return ctx.visibleTypes[lib]![spec.name]!
+            .copyWith(specifiedTypeArgs: specifiedTypeArgs, boxed: true);
+      } catch (e) {
+        rethrow;
+      }
     }
     final ref = typeReference.ref;
     if (ref != null) {
